@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>지그볼트 Zigvolt</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="당신은 전기다. 적을 꿰뚫고, 거울에 꺾이고, 끊기기 전에 다음을 겨눠라. Dash as lightning and bend off mirrors.">
+<meta name="theme-color" content="#17140f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="지그볼트 Zigvolt">
+<meta property="og:description" content="You are electricity. Dash through enemies, bend off mirrors, and keep the chain alive.">
+<meta property="og:url" content="https://peterkangdev.github.io/zigvolt-game/">
+<meta property="og:image" content="https://peterkangdev.github.io/zigvolt-game/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--volt:#ffcf1a;--ink:#17140f;--arc:#7fe3ff;--red:#e3132c;--dusk:#6b1a35;--tape:repeating-linear-gradient(135deg,var(--volt) 0 18px,var(--ink) 18px 36px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--ink);color:#fff;font:500 17px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,h3{font-family:"Black Han Sans","Apple SD Gothic Neo",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(34px,5.4vw,56px)}h3{font-size:clamp(25px,3vw,32px)}
+p{margin:0;max-width:34em}a{color:var(--volt);text-underline-offset:4px}img,video{display:block;width:100%;height:auto}
+.in{padding-inline:max(18px,calc((100vw - 1180px)/2),4vw)}
+.tape{height:18px;background:var(--tape)}
+.hero{display:grid;grid-template-rows:minmax(0,1fr) auto auto;min-height:min(100svh,980px)}
+.sky{position:relative;min-height:300px;overflow:hidden;background:#141a36}
+.sky video{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 38%}
+#lang{position:absolute;top:14px;right:16px;font:700 15px/1 "IBM Plex Sans KR",sans-serif;min-height:44px;padding:0 16px;background:var(--ink);color:var(--volt);border:2px solid var(--volt);cursor:pointer}
+.floor{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px clamp(28px,5vw,72px);align-items:center;padding-block:clamp(20px,3.4vh,40px)}
+.logo{position:relative;justify-self:start;color:var(--volt);font-size:clamp(72px,12.5vw,158px);line-height:.98;text-shadow:0 .05em 0 #7a5c00;white-space:nowrap}
+.logo svg{position:absolute;left:-5%;top:22%;width:110%;height:56%;overflow:visible}
+.go{display:grid;gap:16px;justify-items:start}.go p{font-size:clamp(17px,1.7vw,21px);font-weight:700}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 34px;background:var(--volt);color:var(--ink);font:700 19px/1.2 "IBM Plex Sans KR",sans-serif;text-decoration:none;border:0;cursor:pointer;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.btn:hover{background:#fff}.note{color:#d8cba0;font-size:15px!important;font-weight:500!important}
+.how{background:var(--volt);color:var(--ink);padding-block:clamp(44px,7vw,88px);display:grid;gap:clamp(24px,3.4vw,44px)}
+.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,28px)}
+.how li{display:grid;gap:10px;align-content:start}.how img{aspect-ratio:16/9;border:5px solid var(--ink)}
+.boss{position:relative;background:var(--dusk)}.boss img{max-height:86vh;object-fit:cover;object-position:50% 20%}
+.boss .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px clamp(28px,5vw,72px);align-items:center;padding-block:clamp(26px,4vw,48px);background:#2a0f1d}
+.film{padding-block:clamp(44px,7vw,88px);display:grid;gap:22px}.film video{aspect-ratio:16/9;background:#000;outline:5px solid var(--volt)}
+dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(16px,2.4vw,32px);padding-block:clamp(34px,5vw,60px);background:var(--volt);color:var(--ink)}
+dt{font:400 clamp(23px,2.6vw,30px)/1.15 "Black Han Sans","Apple SD Gothic Neo",sans-serif}dd{margin:6px 0 0;font-size:16px}
+footer{padding-block:clamp(30px,4vw,52px);color:#d8cba0;font-size:15px;display:grid;gap:8px}footer p{max-width:60em}
+:focus-visible{outline:4px solid var(--arc);outline-offset:3px}
+@media(max-width:820px){.floor,.boss .in{grid-template-columns:minmax(0,1fr)}.how ol{grid-template-columns:minmax(0,1fr);gap:30px}dl{grid-template-columns:repeat(2,minmax(0,1fr))}.logo{font-size:min(23.5vw,150px)}html[lang=en] .logo{font-size:min(22.5vw,150px)}.boss img{height:62vw;min-height:280px}.btn{padding:0 28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="sky"><video id="loop" src="media/loop.mp4" poster="media/loop.jpg" muted loop playsinline aria-hidden="true"></video><button id="lang">English</button></div>
+  <div class="tape"></div>
+  <header class="floor in"><h1 class="logo"><span data-t="name">지그볼트</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-linejoin="round" vector-effect="non-scaling-stroke"><path d="M0 30L12 38L25 21L37 31L50 14L62 25L75 8L88 17L100 3" vector-effect="non-scaling-stroke" stroke="#17140f" stroke-width="11"/><path d="M0 30L12 38L25 21L37 31L50 14L62 25L75 8L88 17L100 3" vector-effect="non-scaling-stroke" stroke="#7fe3ff" stroke-width="6"/><path d="M0 30L12 38L25 21L37 31L50 14L62 25L75 8L88 17L100 3" vector-effect="non-scaling-stroke" stroke="#fff" stroke-width="2"/></g></svg></h1>
+  <div class="go"><p data-t="pitch">당신은 전기다. 적을 꿰뚫고, 거울에 꺾이고, 끊기기 전에 다음을 겨눠라.</p><a class="btn" id="cta" href="#film" data-t="watch">소리 켜고 예고편 보기</a><p class="note" id="soon" data-t="soon">브라우저에서 바로 하는 무료 시험판을 준비하고 있습니다.</p></div></header>
+</div>
+
+<main>
+<section class="how in"><h2 data-t="how">몸이 번개가 된다</h2><ol>
+<li><img data-pic="aim" src="media/aim-ko.jpg" width="960" height="540" alt=""><h3 data-t="h1">쏜다</h3><p data-t="p1">겨누고 클릭하면 온몸이 번개가 되어 적을 꿰뚫습니다.</p></li>
+<li><img data-pic="bend" src="media/bend-ko.jpg" width="960" height="540" alt=""><h3 data-t="h2">꺾인다</h3><p data-t="p2">거울에 닿으면 길이 꺾입니다. 벽 뒤에 숨은 적도 거울로 맞힐 수 있습니다.</p></li>
+<li><img data-pic="chain" src="media/chain-ko.jpg" width="960" height="540" alt=""><h3 data-t="h3">잇는다</h3><p data-t="p3">적을 맞히면 3초 동안 시간이 느려집니다. 떨어지기 전에 다음을 겨누세요.</p></li></ol></section>
+
+<section class="boss"><img src="media/boss.jpg" width="1280" height="528" data-alt="bossAlt" alt="노을 진 도시 위에 뜬 외눈 기계. 옥상에 선 스티브의 조준선이 유리창에 꺾인다"><div class="tape"></div><div class="in"><h2 data-t="boss">마지막 방, 정전</h2><p data-t="bossText">고층 빌딩 사이에 뜬 외눈 기계와 싸웁니다. 앞은 방패가 막고 있으니, 유리창에 몸을 꺾어 뒤를 노려야 합니다.</p></div></section>
+
+<section class="film in" id="film"><h2 data-t="film">20초 예고편</h2><video id="trailer" src="media/trailer-ko.mp4" poster="media/poster-ko.jpg" controls playsinline preload="none"></video><p class="note" data-t="flash">하얗게 번쩍이는 장면이 몇 번 있습니다.</p></section>
+
+<dl class="in"><div><dt data-t="f1">방 5개와 보스전</dt><dd data-t="d1">짧게 끝나는 초기 시험판입니다.</dd></div><div><dt data-t="f2">무료</dt><dd data-t="d2">설치 없이 브라우저에서 합니다.</dd></div><div><dt data-t="f3">컴퓨터와 휴대폰</dt><dd data-t="d3">마우스와 키보드, 터치, 게임패드로 조작합니다.</dd></div><div><dt data-t="f4">한국어, 영어</dt><dd data-t="d4">게임 안에서 바꿀 수 있습니다.</dd></div></dl>
+</main>
+<footer class="in"><p data-t="credit">주인공 스티브와 효과음은 이전 게임 HeyMan에서 가져왔습니다.</p><p><a href="https://store.steampowered.com/app/2649910/" data-t="steam">Steam에서 HeyMan 보기</a></p></footer>
+
+<script>{
+const PLAY='https://peterkangdev.itch.io/zigvolt'; // 게임 주소. 비워 두면 첫 버튼이 예고편 보기로 돌아간다
+const EN={name:'Zigvolt',pitch:'You are electricity. Dash through enemies, bend off mirrors, and keep the chain alive.',watch:'Watch the trailer with sound',play:'Play now',peek:'Watch the trailer',soon:'A free prototype you can play in your browser is on the way.',how:'Your body becomes lightning',h1:'Strike',p1:'Aim and click. Your whole body turns into a bolt and goes through the enemy.',h2:'Bend',p2:'Mirrors bend your path, so you can hit enemies hiding behind walls.',h3:'Chain',p3:'Each hit slows time for three seconds. Aim again before you fall.',boss:'The last room: Blackout',bossText:'Fight a one-eyed machine floating between two skyscrapers. A shield covers its front, so bend off the windows and strike from behind.',bossAlt:'A one-eyed machine over a city at sunset. The aiming line of Steve, standing on a roof, bends off a window',film:'20-second trailer',flash:'Contains a few short white flashes.',f1:'Five rooms and a boss',d1:'A short, early prototype.',f2:'Free',d2:'Runs in your browser, nothing to install.',f3:'Computer and phone',d3:'Mouse and keyboard, touch or gamepad.',f4:'English and Korean',d4:'Switch inside the game.',credit:'The hero, Steve, and the sound effects come from an earlier game, HeyMan.',steam:'See HeyMan on Steam'};
+const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)],KO={play:'지금 하기',peek:'예고편 보기'};
+all('[data-t]').forEach(e=>KO[e.dataset.t]=e.textContent);all('[data-alt]').forEach(e=>KO[e.dataset.alt]=e.alt);
+let lang;const saved=()=>{try{return localStorage.getItem('zigvolt-site')}catch(e){}};
+function show(l){lang=l;const T=l==='en'?EN:KO;document.documentElement.lang=l;all('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]);all('[data-alt]').forEach(e=>e.alt=T[e.dataset.alt]);all('[data-pic]').forEach(e=>e.src=`media/${e.dataset.pic}-${l}.jpg`);
+  const v=$('trailer');if(!v.src.endsWith(`trailer-${l}.mp4`)){v.src=`media/trailer-${l}.mp4`;v.poster=`media/poster-${l}.jpg`}
+  $('lang').textContent=l==='en'?'한국어':'English';if(PLAY){$('cta').textContent=T.play;$('cta').href=PLAY;$('soon').innerHTML='<a href="#film"></a>';$('soon').firstChild.textContent=T.peek}}
+show(saved()||(/^ko/i.test(navigator.language)?'ko':'en'));
+$('lang').onclick=()=>{show(lang==='en'?'ko':'en');try{localStorage.setItem('zigvolt-site',lang)}catch(e){}};
+$('cta').onclick=()=>{if(!PLAY)$('trailer').play().catch(()=>{})};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('loop').play().catch(()=>{});
+}</script>
+</body>
+</html>
